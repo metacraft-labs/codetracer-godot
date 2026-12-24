@@ -12,14 +12,14 @@ exclude: |
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v6.0.0
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
     hooks:
       - id: check-executables-have-shebangs
       - id: check-shebang-scripts-are-executable
         exclude: (SConstruct|SCsub)$ # SCons files use shebangs for syntax highlighting only.
 
   - repo: https://github.com/pre-commit/mirrors-clang-format
-    rev: v21.1.7
+    rev: 2085c9678863cfe2db541d4d98a2ff12baa878ab  # frozen: v21.1.7
     hooks:
       - id: clang-format
         files: \.(c|h|cpp|hpp|cc|hh|cxx|hxx|m|mm|inc|java)$
@@ -33,7 +33,7 @@ repos:
   # Not automatically triggered (because it requires compile_commands.json to be up-to-date).
   # Invoke it manually via `pre-commit run --hook-stage manual clang-tidy`
   - repo: https://github.com/pocc/pre-commit-hooks
-    rev: v1.3.5
+    rev: 9a9bbc00895bbdb7670231c2565d4f1309c42905  # frozen: v1.3.5
     hooks:
       - id: clang-tidy
         # TODO .inc ignored for now because they don't include their parent header.
@@ -47,7 +47,7 @@ repos:
         stages: [manual]
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.8
+    rev: aca6d4c8045a504e2812ea4bedff1d0a09e437bc  # frozen: v0.15.8
     hooks:
       - id: ruff-check
         args: [--color=always]
@@ -59,20 +59,20 @@ repos:
         types_or: [text]
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.19.1
+    rev: a66e98df7b4aeeb3724184b332785976d062b92e  # frozen: v1.19.1
     hooks:
       - id: mypy
         files: \.py$
         types_or: [text]
 
   - repo: https://github.com/codespell-project/codespell
-    rev: v2.4.1
+    rev: 63c8f8312b7559622c0d82815639671ae42132ac  # frozen: v2.4.1
     hooks:
       - id: codespell
         additional_dependencies: [tomli]
 
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 0.34.1
+    rev: 0e5b0dc11dca7b955fd97155ff03b8f857583aa8  # frozen: 0.34.1
     hooks:
       - id: check-jsonschema
         files: ^core/extension/gdextension_interface\.json$
